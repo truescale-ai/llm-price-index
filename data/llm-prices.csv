@@ -1,0 +1,25 @@
+provider,model,input_usd_per_1m,cached_input_usd_per_1m,output_usd_per_1m,usd_per_1000_typical_requests,notes,source,checked
+OpenAI,gpt-6.3-astra,8.0,0.4,40.0,32.0,Higher price above 272K input tokens,https://developers.openai.com/api/docs/pricing,2026-12-15
+OpenAI,gpt-6.2-sol,2.0,0.1,10.0,8.0,Higher price above 272K input tokens,https://developers.openai.com/api/docs/pricing,2026-12-15
+OpenAI,gpt-6.1-terra,1.0,0.05,5.0,4.0,Higher price above 272K input tokens,https://developers.openai.com/api/docs/pricing,2026-12-15
+OpenAI,gpt-6-luna,0.1,0.01,0.5,0.4,Higher price above 272K input tokens,https://developers.openai.com/api/docs/pricing,2026-12-15
+OpenAI,gpt-5.5,5.0,0.5,30.0,22.0,Higher price above 272K input tokens,https://developers.openai.com/api/docs/pricing,2026-12-15
+OpenAI,gpt-5.4-mini,0.75,0.075,4.5,3.3,,https://developers.openai.com/api/docs/pricing,2026-12-15
+OpenAI,gpt-5.4-nano,0.2,0.02,1.25,0.9,,https://developers.openai.com/api/docs/pricing,2026-12-15
+Anthropic,Claude Fable 5.2,8.0,0.2,40.0,32.0,1M-token context at standard price,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-15
+Anthropic,Claude Opus 5.5,4.0,0.2,20.0,16.0,1M-token context at standard price,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-15
+Anthropic,Claude Sonnet 5.5,2.0,0.1,10.0,8.0,1M-token context at standard price,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-15
+Anthropic,Claude Haiku 5.5,0.1,0.01,0.5,0.4,Prompts up to 100K tokens; higher price above that,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-15
+Anthropic,Claude Haiku 4.5,1.0,0.1,5.0,4.0,,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-15
+Google,gemini-4-carbon,4.0,0.2,20.0,16.0,Output price includes thinking tokens,https://aistudio.google.com/docs/pricing,2026-12-15
+Google,gemini-4-neon,3.0,0.15,15.0,12.0,,https://aistudio.google.com/docs/pricing,2026-12-15
+Google,gemini-4-hydrogen,1.5,0.075,7.5,6.0,,https://aistudio.google.com/docs/pricing,2026-12-15
+Google,gemini-3.8-flash,0.75,0.075,3.75,3.0,"Rises to $1.50 input and $7.50 output on January 1, 2027",https://aistudio.google.com/docs/pricing,2026-12-15
+Mistral,Mistral Large 4,0.7,0.07,2.1,2.24,,https://docs.mistral.ai/inference/pricing,2026-12-15
+Mistral,Magistral Medium,2.0,,5.0,6.0,,https://docs.mistral.ai/inference/pricing,2026-12-15
+Mistral,Mistral Small 4,0.15,,0.6,0.54,,https://docs.mistral.ai/inference/pricing,2026-12-15
+Mistral,Ministral 3 (8B),0.15,,0.15,0.36,,https://docs.mistral.ai/inference/pricing,2026-12-15
+DeepSeek,deepseek-v4-pro,1.32,0.044,3.96,4.224,Half price at off-peak hours,https://api-docs.deepseek.com/quick_start/pricing,2026-12-15
+DeepSeek,deepseek-flash,0.3,0.006,1.2,1.08,Half price at off-peak hours,https://api-docs.deepseek.com/quick_start/pricing,2026-12-15
+xAI,grok-4.7,2.0,0.5,6.0,6.4,Double price for prompts of 200K tokens or more,https://docs.grok.com/docs/models,2026-12-15
+xAI,grok-4.3,1.25,0.2,2.5,3.5,Double price for prompts of 200K tokens or more,https://docs.grok.com/docs/models,2026-12-15
