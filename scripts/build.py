@@ -208,12 +208,46 @@ def page_body(data, chg):
 """
 
 
+def dataset_jsonld(data):
+    provs = list(data["sources"])
+    prov_text = ", ".join(provs[:-1]) + " and " + provs[-1]
+    tr = data["typical_request"]
+    raw = REPO_URL.replace("https://github.com/", "https://raw.githubusercontent.com/") + "/main/data/llm-prices."
+    ds = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "LLM Price Index",
+        "description": (f"Standard pay-as-you-go API prices for {len(data['models'])} large language models from {prov_text}, "
+                        "in US dollars per 1 million input, cached input and output tokens, with the cost of 1,000 typical requests "
+                        f"({tr['input_tokens']:,} input and {tr['output_tokens']:,} output tokens each). "
+                        "Copied from each provider's official pricing page and checked monthly."),
+        "url": PAGE_URL,
+        "sameAs": REPO_URL,
+        "keywords": ["LLM pricing", "LLM API cost", "AI model prices", "token pricing", "prompt caching"],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": True,
+        "creator": {"@type": "Organization", "name": "TrueScale AI", "url": "https://truescaleai.ai/"},
+        "version": data["edition"],
+        "dateModified": data["checked"],
+        "temporalCoverage": data["edition"],
+        "variableMeasured": ["Input price (USD per 1M tokens)", "Cached input price (USD per 1M tokens)",
+                             "Output price (USD per 1M tokens)", "Cost of 1,000 typical requests (USD)"],
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": raw + "csv"},
+            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": raw + "json"},
+        ],
+    }
+    body = json.dumps(ds, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{body}</script>'
+
+
 def write_page(data, chg):
     tpl_path = os.path.join(ROOT, "templates", "llm-price-index-shell.html")
     with open(tpl_path, encoding="utf-8") as fh:
         t = fh.read()
     ed = edition_label(data["edition"])
-    title = "LLM Price Index: AI Model API Prices Compared | TrueScale AI"
+    short_ed = date(*map(int, data["edition"].split("-")), 1).strftime("%b %Y")
+    title = f"LLM API Pricing, {short_ed}: {len(data['models'])} Models Compared | TrueScale AI"
     desc = f"Compare API prices for {len(data['models'])} popular LLMs from {len(data['sources'])} providers, per million tokens, checked monthly against official pricing pages."
     h1 = f"LLM price index: AI model API prices, {ed}"
     lead = ("Standard API prices for popular large language models, side by side, in US dollars per million tokens. "
@@ -238,6 +272,8 @@ def write_page(data, chg):
     t = re.sub(r'(<nav class="toc" aria-label="On this page"><b>On this page</b>)<ol>.*?</ol>', lambda m: m.group(1) + toc, t, count=1, flags=re.S)
     t = re.sub(r'(<article class="art">).*?(</article>)', lambda m: m.group(1) + "\n\n" + body + m.group(2), t, count=1, flags=re.S)
     t = re.sub(r"<h2>Have a question about [^<]*</h2>", "<h2>Have a question about AI model costs?</h2>", t)
+    t = re.sub(r'<script type="application/ld\+json">\{"@context":"https://schema.org","@type":"Dataset".*?</script>\n?', "", t, flags=re.S)
+    t = t.replace("</head>", dataset_jsonld(data) + "\n</head>", 1)
     extra = ".pv{font-size:13.5px;color:var(--mute)}.art .tw table.stack td.num{white-space:nowrap}"
     if extra not in t:
         t = t.replace("</style>", extra + "</style>", 1)
