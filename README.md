@@ -21,7 +21,7 @@ The same table, with notes and a guide to reading it, is at **[truescaleai.ai/ll
 | Google | gemini-4-carbon | $4.00 | $0.20 | $20.00 | $16.00 | Output price includes thinking tokens |
 | Google | gemini-4-neon | $3.00 | $0.15 | $15.00 | $12.00 |  |
 | Google | gemini-4-hydrogen | $1.50 | $0.075 | $7.50 | $6.00 |  |
-| Google | gemini-3.8-flash | $0.75 | $0.075 | $3.75 | $3.00 | Rises to $1.50 input and $7.50 output on January 1, 2027 |
+| Google | gemini-3.8-flash | $0.75 | $0.075 | $3.75 | $3.00 | Rises to $1.50 input, $0.15 cached input and $7.50 output on 1 January 2027 |
 | Mistral | Mistral Large 4 | $0.70 | $0.07 | $2.10 | $2.24 |  |
 | Mistral | Magistral Medium | $2.00 | – | $5.00 | $6.00 |  |
 | Mistral | Mistral Small 4 | $0.15 | – | $0.60 | $0.54 |  |

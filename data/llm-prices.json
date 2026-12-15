@@ -159,7 +159,7 @@
       "input": 0.75,
       "cached_input": 0.075,
       "output": 3.75,
-      "notes": "Rises to $1.50 input and $7.50 output on January 1, 2027",
+      "notes": "Rises to $1.50 input, $0.15 cached input and $7.50 output on 1 January 2027",
       "litellm_key": "gemini/gemini-3.8-flash"
     },
     {

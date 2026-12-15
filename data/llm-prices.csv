@@ -14,7 +14,7 @@ Anthropic,Claude Haiku 4.5,1.0,0.1,5.0,4.0,,https://platform.claude.com/docs/en/
 Google,gemini-4-carbon,4.0,0.2,20.0,16.0,Output price includes thinking tokens,https://aistudio.google.com/docs/pricing,2026-12-15
 Google,gemini-4-neon,3.0,0.15,15.0,12.0,,https://aistudio.google.com/docs/pricing,2026-12-15
 Google,gemini-4-hydrogen,1.5,0.075,7.5,6.0,,https://aistudio.google.com/docs/pricing,2026-12-15
-Google,gemini-3.8-flash,0.75,0.075,3.75,3.0,"Rises to $1.50 input and $7.50 output on January 1, 2027",https://aistudio.google.com/docs/pricing,2026-12-15
+Google,gemini-3.8-flash,0.75,0.075,3.75,3.0,"Rises to $1.50 input, $0.15 cached input and $7.50 output on 1 January 2027",https://aistudio.google.com/docs/pricing,2026-12-15
 Mistral,Mistral Large 4,0.7,0.07,2.1,2.24,,https://docs.mistral.ai/inference/pricing,2026-12-15
 Mistral,Magistral Medium,2.0,,5.0,6.0,,https://docs.mistral.ai/inference/pricing,2026-12-15
 Mistral,Mistral Small 4,0.15,,0.6,0.54,,https://docs.mistral.ai/inference/pricing,2026-12-15

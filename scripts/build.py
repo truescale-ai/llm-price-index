@@ -209,7 +209,7 @@ def page_body(data, chg):
 
 
 def write_page(data, chg):
-    tpl_path = os.path.join(ROOT, "templates", "site-guide.html")
+    tpl_path = os.path.join(ROOT, "templates", "llm-price-index-shell.html")
     with open(tpl_path, encoding="utf-8") as fh:
         t = fh.read()
     ed = edition_label(data["edition"])
@@ -238,7 +238,9 @@ def write_page(data, chg):
     t = re.sub(r'(<nav class="toc" aria-label="On this page"><b>On this page</b>)<ol>.*?</ol>', lambda m: m.group(1) + toc, t, count=1, flags=re.S)
     t = re.sub(r'(<article class="art">).*?(</article>)', lambda m: m.group(1) + "\n\n" + body + m.group(2), t, count=1, flags=re.S)
     t = re.sub(r"<h2>Have a question about [^<]*</h2>", "<h2>Have a question about AI model costs?</h2>", t)
-    t = t.replace("</style>", ".pv{font-size:13.5px;color:var(--mute)}.art .tw table.stack td.num{white-space:nowrap}</style>", 1)
+    extra = ".pv{font-size:13.5px;color:var(--mute)}.art .tw table.stack td.num{white-space:nowrap}"
+    if extra not in t:
+        t = t.replace("</style>", extra + "</style>", 1)
     os.makedirs(os.path.join(ROOT, "site"), exist_ok=True)
     with open(os.path.join(ROOT, "site", "llm-price-index.html"), "w", encoding="utf-8") as fh:
         fh.write(t)
