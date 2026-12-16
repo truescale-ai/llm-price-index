@@ -260,7 +260,7 @@ def write_page(data, chg):
     old_h = re.search(r'"headline":"([^"]*)"', t).group(1)
     t = t.replace(f'"name":"{old_h}"', f'"name":"{h1}"').replace(f'"headline":"{old_h}"', f'"headline":"{h1}"')
     t = re.sub(r'"datePublished":"[^"]*","dateModified":"[^"]*"',
-               f'"datePublished":"2026-12-15","dateModified":"{data["checked"]}"', t)
+               f'"datePublished":"2026-12-15T12:00:00+00:00","dateModified":"{data["checked"]}T12:00:00+00:00"', t)  # noon UTC: same calendar date in every zone
     t = re.sub(r'"name":"[^"]*","item":"' + re.escape(PAGE_URL) + '"', f'"name":"LLM price index","item":"{PAGE_URL}"', t)
     t = re.sub(r"<h1>[^<]*</h1>", f"<h1>{h1}</h1>", t, count=1)
     t = re.sub(r'(<p class="ld">)[^<]*(</p>)', lambda m: m.group(1) + lead + m.group(2), t, count=1)
